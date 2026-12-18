@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Reel of Life — Memories in Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070605; --panel:#0d0b08; --panel2:#14100a;
+  --gold:#c9a24b; --gold-bright:#f0d488; --gold-pale:#f7e7b8; --gold-dim:#8a713a;
+  --cream:#f5ecd7; --muted:#cbbfa3; --faint:#978a6e;
+  --line:rgba(201,162,75,.45); --line-soft:rgba(201,162,75,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#171208 0%,var(--bg) 55%);color:var(--cream);
+  font-family:"Jost",system-ui,sans-serif;font-weight:300;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif;margin:0;line-height:1.18}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:var(--cream)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.gold-text{background:linear-gradient(180deg,var(--gold-pale) 0%,var(--gold-bright) 45%,#b98f38 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cream-text{background:linear-gradient(180deg,#fffaf0 0%,var(--cream) 55%,#d8c9a4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;color:var(--gold-bright);font-weight:500;margin:0}
+.rule{height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+/* header wordmark */
+header{text-align:center;padding:38px 20px 0}
+.wordmark{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-size:clamp(2rem,7vw,3.1rem);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.tagline{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1rem,3.4vw,1.3rem);letter-spacing:.42em;
+  text-transform:uppercase;color:var(--gold-bright);margin-top:8px;padding-left:.42em}
+.coming{letter-spacing:.5em;text-transform:uppercase;font-size:.8rem;font-weight:600;color:var(--gold);
+  margin-top:14px;padding-left:.5em}
+nav{display:flex;justify-content:center;align-items:center;gap:0;margin:26px auto 0;flex-wrap:nowrap;white-space:nowrap}
+nav a{color:var(--cream);text-decoration:none;font-size:.98rem;font-weight:400;padding:10px 18px;min-height:44px;
+  display:inline-flex;align-items:center}
+@media(max-width:480px){nav a{font-size:.88rem;padding:10px 9px}}
+nav a:hover{color:var(--gold-bright)}
+nav button{background:none;border:0;color:var(--cream);font-size:.98rem;font-weight:400;padding:10px 18px;
+  min-height:44px;display:inline-flex;align-items:center}
+nav button:hover{color:var(--gold-bright)}
+@media(max-width:480px){nav button{font-size:.88rem;padding:10px 9px}}
+nav .sep{color:var(--gold-dim)}
+
+/* hero */
+.hero{text-align:center;padding:34px 0 8px}
+.hero h1{font-size:clamp(1.85rem,6.6vw,3.4rem);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.hero .sub{font-family:"Playfair Display",serif;font-size:clamp(1.05rem,3.2vw,1.35rem);color:var(--cream);
+  margin:18px auto 30px;max-width:620px}
+.stage{display:flex;align-items:center;justify-content:center;max-width:920px;margin:0 auto;padding:6px 8px 26px}
+.stage .center{flex:1 1 auto;min-width:0;z-index:1;border:1px solid var(--line-soft);
+  box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.stage .center img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.strip{flex:0 0 19%;z-index:2;background:#050403;padding:12px 16px;display:grid;gap:9px;
+  border:1px solid rgba(201,162,75,.28);box-shadow:0 24px 40px rgba(0,0,0,.75);
+  background-image:radial-gradient(circle at 8px 14px,rgba(245,236,215,.85) 3px,transparent 3.6px),
+    radial-gradient(circle at calc(100% - 8px) 14px,rgba(245,236,215,.85) 3px,transparent 3.6px);
+  background-size:100% 26px;background-repeat:repeat-y}
+.strip img{width:100%;aspect-ratio:1.55;object-fit:cover}
+.strip.left{transform:rotate(-3.5deg);margin-right:-3.5%}
+.strip.right{transform:rotate(3.5deg);margin-left:-3.5%}
+@media(max-width:560px){
+  .strip{flex-basis:23%;padding:8px 11px;gap:6px}
+}
+
+/* product cards — Classic left half, Living Memory right half */
+.films{padding:26px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.films .cta,.films .cta-note{grid-column:1/-1}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);border:1px solid var(--line);
+  border-radius:18px;padding:28px 26px 26px;display:flex;flex-direction:column;min-width:0;
+  box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.card.featured{border-color:var(--gold);box-shadow:0 0 0 1px rgba(201,162,75,.35),0 24px 60px rgba(0,0,0,.6)}
+.card h2{font-size:clamp(1.35rem,3.4vw,1.85rem);font-weight:700;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.card .desc{color:var(--cream);font-size:1.08rem;margin:0 0 24px;max-width:460px}
+.card .watch{margin-top:auto;width:100%;padding:15px 18px}
+@media(max-width:680px){
+  .films{grid-template-columns:1fr;gap:18px}
+  .card{padding:26px 22px 24px;border-radius:16px}
+  .card h2{font-size:1.5rem}
+  .card .desc{font-size:1.08rem;margin-bottom:22px}
+  .card .watch{width:100%;padding:16px 18px;font-size:.95rem;letter-spacing:.12em;min-height:56px}
+}
+
+/* CTA pills */
+.cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:14px 0 8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:999px;
+  padding:16px 38px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;
+  min-height:56px;transition:filter .2s,background .2s}
+.pill.outline{background:#0a0806;border:1px solid var(--gold);color:var(--cream)}
+.pill.outline:hover{background:rgba(201,162,75,.12)}
+.pill.outline .tri{color:var(--gold-bright);font-size:.8rem}
+.pill.solid{background:linear-gradient(180deg,var(--gold-pale),#e3c476 55%,#c9a24b);border:1px solid var(--gold-bright);
+  color:#241a05}
+.pill.solid:hover{filter:brightness(1.07)}
+.cta-note{text-align:center;color:var(--muted);margin:16px 0 0;font-size:.98rem}
+.cta-note b{color:var(--gold-bright);font-weight:600}
+.cta-note .dim{color:var(--faint)}
+
+/* articles */
+.articles{padding:44px 0 8px}
+article.block{padding:34px 0 36px}
+article.block h2{font-size:clamp(1.4rem,4.8vw,2rem);font-weight:700;margin:10px 0 12px;text-transform:uppercase;letter-spacing:.04em}
+article.block p.body{color:var(--muted);font-size:1.06rem;max-width:600px;margin:0 0 20px}
+.link-btn{background:none;border:0;border-bottom:1px solid var(--gold);color:var(--cream);
+  padding:6px 2px;font-size:1rem;font-weight:400}
+.link-btn:hover{color:var(--gold-bright)}
+article.block.with-art{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+article.block.with-art>img{width:152px;height:152px;object-fit:cover;border:1px solid var(--line);border-radius:14px}
+@media(max-width:560px){article.block.with-art{gap:18px}article.block.with-art>img{width:104px;height:104px}}
+
+footer{text-align:center;padding:40px 20px 70px}
+footer .f-mark{letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;color:var(--gold-bright);font-weight:500}
+footer p{color:var(--faint);margin:8px 0 0;font-size:.92rem}
+
+/* dialogs */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;padding:18px;z-index:50}
+.modal.open{display:grid}
+.modal .box{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--gold);
+  border-radius:18px;max-width:480px;width:100%;padding:34px 30px 28px;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);max-height:88vh;overflow:auto}
+.modal h3{font-size:1.7rem;font-weight:600;margin:10px 0 12px}
+.modal p{color:var(--muted);margin:0 0 14px}
+.modal p b{color:var(--gold-bright);font-weight:600}
+.modal .pill{margin-top:10px;padding:13px 34px;min-height:50px}
+.modal .box.film{max-width:860px;padding:26px 22px 22px}
+.modal .box.film video{width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line-soft);
+  border-radius:10px;margin-top:14px}
+.film-status{min-height:1.5em;margin:8px 0 2px;color:var(--muted);font-size:.92rem;text-align:center}
+.film-status:empty{margin:0;min-height:0}
+.film-hint{margin:6px 0 0;color:var(--faint);font-size:.85rem;text-align:center}
+
+/* sound lab catalog inside dialog */
+.modal .box.wide{max-width:920px;width:100%;text-align:left}
+.modal .box.wide .head{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px;justify-content:center}
+.chip{background:transparent;border:1px solid var(--line-soft);color:var(--muted);border-radius:999px;
+  padding:8px 15px;font-size:.88rem}
+.chip:hover{color:var(--cream);border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--gold);color:#241a05;border-color:var(--gold);font-weight:600}
+.mood{margin-bottom:24px}
+.mood h4{font-family:"Playfair Display",serif;font-size:1.15rem;color:var(--gold-bright);margin:0}
+.mood .mood-line{color:var(--faint);font-style:italic;margin:2px 0 10px;font-size:.92rem}
+.tracks{border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.track{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;padding:11px 16px;background:rgba(255,255,255,.015);
+  border-bottom:1px solid var(--line-soft)}
+.track:last-child{border-bottom:0}
+.track .meta{flex:1 1 auto;min-width:0}
+.track .title{color:var(--cream);font-size:1rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .sub{color:var(--faint);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .dur{flex:none;color:var(--muted);font-variant-numeric:tabular-nums}
+.track .use{flex:none;white-space:nowrap;background:transparent;border:1px solid var(--line);color:var(--gold-bright);
+  border-radius:999px;padding:7px 14px;font-size:.86rem}
+.track .use:hover{border-color:var(--gold)}
+.track.selected{background:rgba(201,162,75,.1);box-shadow:inset 3px 0 0 var(--gold)}
+.track.selected .use{background:var(--gold);color:#241a05;font-weight:600}
+@media(max-width:560px){
+  .modal{padding:10px}
+  .modal .box{padding:26px 18px 22px}
+  .track{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}
+  .track .sub{display:none}
+  .track .title{font-size:.95rem}
+  .track .use{flex:1 1 100%;margin-top:2px;padding:9px 10px;font-size:.85rem}
+}
+.lab-foot{text-align:center;color:var(--faint);font-size:.9rem;margin-top:6px}
+
+/* sound lab — dialog opened from the nav tab */
+.lab-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;text-align:left}
+.lab-head>img{width:120px;height:120px;object-fit:cover;border:1px solid var(--line);border-radius:14px}
+.lab-head h3{font-size:1.55rem;margin:8px 0 10px}
+.lab-head p.body{color:var(--muted);font-size:1rem;margin:0}
+.lab-head .soon{display:inline-block;margin-top:12px;letter-spacing:.32em;text-transform:uppercase;font-size:.7rem;
+  font-weight:600;color:var(--gold-bright);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px calc(14px + .32em)}
+.modal .box.wide .close-row{text-align:center}
+@media(max-width:560px){.lab-head{gap:16px}.lab-head>img{width:88px;height:88px}}
+.track .play{flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--gold);
+  background:transparent;color:var(--gold-bright);font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.track .play:hover{background:rgba(201,162,75,.14)}
+.track.playing{background:rgba(201,162,75,.08)}
+.track.playing .title{color:var(--gold-bright)}
+.track.playing .play{background:var(--gold);color:#241a05}
+/* create-film choice dialog */
+.modal .box.choice{max-width:760px;width:100%;text-align:center}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 6px;text-align:left}
+.choice-card{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);
+  border:1px solid var(--line);border-radius:16px;padding:24px 22px 22px;color:var(--cream);text-align:left;
+  min-height:0;height:auto;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.choice-card:hover{border-color:var(--gold);background:rgba(201,162,75,.07)}
+.choice-card:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.choice-card .choice-title{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:700;
+  line-height:1.25;margin:0 0 10px}
+.choice-card .choice-text{color:var(--muted);font-size:1rem;line-height:1.55;margin:0 0 20px;font-weight:300}
+.choice-card .choice-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--gold);border-radius:999px;padding:9px 18px;color:var(--gold-bright);
+  font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.choice-card:hover .choice-go{background:rgba(201,162,75,.14)}
+@media(max-width:560px){
+  .choice-grid{grid-template-columns:1fr;gap:14px}
+  .choice-card{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark gold-text">Reel of Life</div>
+  <div class="tagline">Memories in Motion</div>
+  <div class="coming">Coming Soon</div>
+  <nav aria-label="Storefront">
+    <button type="button" id="soundLabBtn">Sound Lab</button><span class="sep" aria-hidden="true">|</span>
+    <a href="#saved-films">Saved Films</a><span class="sep" aria-hidden="true">|</span>
+    <a href="#your-sharing">Your Sharing</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1><span class="cream-text">Your photos have stories.</span><br><span class="gold-text">Let them live again.</span></h1>
+    <p class="sub">Turn your favorite memories into a beautiful, music-filled movie worth keeping.</p>
+    <div class="stage">
+      <div class="strip left" aria-label="Filmstrip of memories">
+        <img src="00-a-mountain-journey.jpg" alt="A mountain journey at sunset">
+        <img src="01-a-child-with-a-beloved-dog.jpg" alt="A child with a beloved dog">
+        <img src="02-a-wedding-day.jpg" alt="A wedding day">
+        <img src="03-a-summer-at-the-beach.jpg" alt="A summer at the beach">
+        <img src="04-a-sunset-together.jpg" alt="A sunset together">
+      </div>
+      <div class="center"><img src="10-approved-illustrative-artwork-of-a-joyful-family-together-at-a-lakeside-sunset.jpg" alt="Parents and their three children laughing together in front of a lake at sunset"></div>
+      <div class="strip right" aria-label="Filmstrip of memories">
+        <img src="05-a-joyful-family-memory.jpg" alt="A joyful family memory by the water">
+        <img src="06-friends-celebrating.jpg" alt="Friends celebrating">
+        <img src="07-a-family-embrace.jpg" alt="A family embrace">
+        <img src="08-a-mountain-adventure.jpg" alt="A mountain adventure">
+        <img src="09-birthday-candles.jpg" alt="Birthday candles">
+      </div>
+    </div>
+  </section>
+
+  <section class="films" aria-label="Our films">
+    <article class="card">
+      <h2 class="gold-text">Classic Reel of Life</h2>
+      <p class="desc">A beautiful, music-filled film made from your still photos.</p>
+      <button class="pill outline watch" id="watchClassicBtn" aria-label="Watch the Classic Reel of Life 90-second film"><span class="tri" aria-hidden="true">▶</span> Watch the Magic</button>
+    </article>
+
+    <article class="card featured">
+      <h2 class="gold-text">Living Memory</h2>
+      <p class="desc">Your photos begin as stills — then they come alive.</p>
+      <button class="pill outline watch" id="watchLivingBtn" aria-label="Watch the Living Memory 90-second film"><span class="tri" aria-hidden="true">▶</span> Watch the Magic</button>
+    </article>
+
+    <div class="cta">
+      <button class="pill solid" id="createBtn">Create My Film <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="cta-note"><b>Creation and purchases — Coming Soon.</b><br>
+      <span class="dim">Classic Reel of Life and Living Memory open soon. This is a private preview.</span></p>
+  </section>
+
+  <div class="articles">
+    <hr class="rule">
+    <article class="block" id="saved-films">
+      <p class="eyebrow">A keepsake, made to last</p>
+      <h2 class="gold-text">Keep your films close.</h2>
+      <p class="body">Saved Films will bring your keepsake movies together, ready to revisit when the moment calls. Your photos and films stay private unless you choose to share them.</p>
+      <button class="link-btn" data-dialog="saved">Saved Films · Coming Soon</button>
+    </article>
+
+    <hr class="rule">
+    <article class="block" id="your-sharing">
+      <p class="eyebrow">Your memories. Your choice.</p>
+      <h2 class="gold-text">Share on your terms.</h2>
+      <p class="body">You choose who can watch. Planned sharing controls include creator-managed access and the ability to revoke it — sharing is included with every film, with no subscription.</p>
+      <button class="link-btn" data-dialog="sharing">Sharing controls · Coming Soon</button>
+    </article>
+    <hr class="rule">
+  </div>
+</main>
+
+<footer>
+  <div class="f-mark">Reel of Life · Memories in Motion</div>
+  <p>Coming Soon</p>
+  <p>Classic Reel of Life · Living Memory · Sharing included</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <p class="eyebrow" id="modalEyebrow">Coming Soon</p>
+    <h3 class="gold-text" id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <button class="pill solid" data-close>Close</button>
+  </div>
+</div>
+
+<div class="modal" id="choiceModal" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+  <div class="box choice">
+    <p class="eyebrow">Create My Film</p>
+    <h3 class="gold-text" id="choiceTitle">How would you like your film made?</h3>
+    <div class="choice-grid">
+      <button type="button" class="choice-card" id="choiceDirector">
+        <span class="choice-title gold-text">Let the Director create it</span>
+        <span class="choice-text">Upload your photos and our Director will arrange them, choose the song that fits them best, and bring them to life.</span>
+        <span class="choice-go">Choose this <span aria-hidden="true">→</span></span>
+      </button>
+      <button type="button" class="choice-card" id="choiceSong">
+        <span class="choice-title gold-text">I'll choose the song</span>
+        <span class="choice-text">Browse the Sound Lab, hear the songs, and pick the one that feels right for your photos. The Director handles everything else.</span>
+        <span class="choice-go">Browse songs <span aria-hidden="true">→</span></span>
+      </button>
+    </div>
+    <button class="pill solid" data-close>Close</button>
+  </div>
+</div>
+
+<div class="modal" id="labModal" role="dialog" aria-modal="true" aria-labelledby="labTitle">
+  <div class="box wide">
+    <div class="lab-head">
+      <div>
+        <p class="eyebrow">The Sound Lab · The emotional heartbeat</p>
+        <h3 class="gold-text" id="labTitle">Every memory has a soundtrack.</h3>
+        <p class="body">Sound Lab puts music at the heart of your film. Seventeen original instrumental tracks, written for Reel of Life and included with every film. Press play and listen — then hold the track that sounds like your memory feels, and it will ride along when you create your film.</p>
+        <span class="soon">Sound Lab · Coming Soon</span>
+      </div>
+      <img src="11-img11.png" alt="A stack of family photographs beside a gold treble clef">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter tracks by mood"></div>
+    <div id="catalog"></div>
+    <p class="lab-foot" id="labFoot">Listening is open. Creating films is Coming Soon — tracks live with your film and aren't sold as downloads.</p>
+    <div class="close-row"><button class="pill solid" data-close>Close</button></div>
+  </div>
+</div>
+
+<div class="modal" id="filmModal" role="dialog" aria-modal="true" aria-labelledby="filmTitle">
+  <div class="box film">
+    <p class="eyebrow">Watch the Magic</p>
+    <h3 class="gold-text" id="filmTitle">Living Memory</h3>
+    <p id="filmDesc">Three families, one song — “The Last Horizon.” The photographs begin as stills. Then the memories come alive.</p>
+    <video id="filmPlayer" controls playsinline preload="metadata"
+      poster="10-approved-illustrative-artwork-of-a-joyful-family-together-at-a-lakeside-sunset.jpg"
+      src="reel-of-life-90-second-film-v9-480p-2026-12-17.mp4"></video>
+    <p class="film-status" id="filmStatus" aria-live="polite"></p>
+    <p class="film-hint">Still no sound? Check your phone's ring / silent switch and volume — in-app viewers follow them.</p>
+    <button class="pill solid" data-close>Close</button>
+  </div>
+</div>
+
+<script>
+var CATALOG = [
+  {mood:"Reflective Cinematic Nostalgia", line:"For the quiet frames you keep returning to.", tracks:[
+    ["Night to Cinema Gold",143,"Night_to_Cinema_Gold.mp3"],
+    ["First Pages",103,"First_Pages.mp3"]]},
+  {mood:"Warm, Intimate Memory-Pop", line:"For people, places, and the glow between them.", tracks:[
+    ["Horizon of Light",148,"Horizon_of_Light.mp3"],
+    ["Window Seat at 6AM",154,"Window_Seat_at_6AM.mp3"],
+    ["The Days We Kept",98,"The_Days_We_Kept.mp3"]]},
+  {mood:"Open-Road / Travel Adventure", line:"For movement, miles, and windows-down momentum.", tracks:[
+    ["Neon Horizon",180,"Neon_Horizon.mp3"],
+    ["Dust and Chrome",128,"Dust_and_Chrome.mp3"],
+    ["Flashbulb Thunder",146,"Flashbulb_Thunder.mp3"],
+    ["Sun Through the Windshield",66,"Sun_Through_the_Windshield.mp3"],
+    ["Miles Into Gold",92,"Miles_Into_Gold.mp3"]]},
+  {mood:"Hopeful Transformation", line:"For the moment a new chapter comes into view.", tracks:[
+    ["First Clear Morning",160,"First_Clear_Morning.mp3"],
+    ["Morning After the Storm",99,"Morning_After_the_Storm.mp3"]]},
+  {mood:"Emotional Turning-Point Ballad", line:"For the beats that change the direction of the story.", tracks:[
+    ["Static Before Sunrise",160,"Static_Before_Sunrise.mp3"],
+    ["The Turn",165,"The_Turn.mp3"],
+    ["Ascent and Descent",234,"Ascent_and_Descent.mp3"]]},
+  {mood:"Triumphant End-Credits Anthem", line:"For the final lift and everything it took to get there.", tracks:[
+    ["The Last Horizon",217,"The_Last_Horizon.mp3"]]},
+  {mood:"Also in the Sound Lab", line:"One more voice in the library.", tracks:[
+    ["Hopefully",223,"Hopefully.mp3"]]}
+];
+var chosen = null, activeMood = "All moods";
+var player = new Audio(); player.preload = "none";
+var playingTitle = null;
+function fmt(s){ return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+
+function renderChips(){
+  var chips = document.getElementById("chips"); chips.innerHTML = "";
+  ["All moods"].concat(CATALOG.map(function(c){return c.mood;})).forEach(function(m){
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = m;
+    b.setAttribute("aria-pressed", m === activeMood ? "true" : "false");
+    b.addEventListener("click", function(){ activeMood = m; renderChips(); renderCatalog(); });
+    chips.appendChild(b);
+  });
+}
+function renderCatalog(){
+  var host = document.getElementById("catalog"); host.innerHTML = "";
+  CATALOG.forEach(function(group){
+    if (activeMood !== "All moods" && group.mood !== activeMood) return;
+    var sec = document.createElement("div"); sec.className = "mood";
+    var h = document.createElement("h4"); h.textContent = group.mood; sec.appendChild(h);
+    var p = document.createElement("p"); p.className = "mood-line"; p.textContent = group.line; sec.appendChild(p);
+    var list = document.createElement("div"); list.className = "tracks";
+    group.tracks.forEach(function(t){
+      var title = t[0], secs = t[1], src = t[2];
+      var isPlaying = playingTitle === title && !player.paused;
+      var row = document.createElement("div");
+      row.className = "track" + (chosen && chosen.title === title ? " selected" : "") + (playingTitle === title ? " playing" : "");
+      var play = document.createElement("button"); play.className = "play";
+      play.textContent = isPlaying ? "❚❚" : "▶";
+      play.setAttribute("aria-label", (isPlaying ? "Pause " : "Play ") + title);
+      play.addEventListener("click", function(){ togglePlay(title, src); });
+      var meta = document.createElement("div"); meta.className = "meta";
+      var tt = document.createElement("div"); tt.className = "title"; tt.textContent = title;
+      var sub = document.createElement("div"); sub.className = "sub";
+      sub.textContent = title === "The Last Horizon" ? "Instrumental · the song from our first film" : "Instrumental · full track";
+      meta.appendChild(tt); meta.appendChild(sub);
+      var dur = document.createElement("span"); dur.className = "dur"; dur.textContent = fmt(secs);
+      var use = document.createElement("button"); use.className = "use";
+      use.textContent = (chosen && chosen.title === title) ? "Held for your film ✓" : "Use in a new story";
+      use.addEventListener("click", function(){
+        chosen = (chosen && chosen.title === title) ? null : {title:title, mood:group.mood};
+        renderCatalog(); renderLabFoot();
+      });
+      row.appendChild(play); row.appendChild(meta); row.appendChild(dur); row.appendChild(use);
+      list.appendChild(row);
+    });
+    sec.appendChild(list); host.appendChild(sec);
+  });
+}
+function togglePlay(title, src){
+  if (playingTitle === title){
+    if (player.paused){ player.play(); } else { player.pause(); }
+  } else {
+    playingTitle = title;
+    player.src = src;
+    var attempt = player.play();
+    if (attempt && attempt.catch) attempt.catch(function(){ /* browser will surface controls state on next render */ });
+  }
+  renderCatalog();
+}
+player.addEventListener("ended", function(){ playingTitle = null; renderCatalog(); });
+player.addEventListener("pause", function(){ renderCatalog(); });
+player.addEventListener("play", function(){ renderCatalog(); });
+function renderLabFoot(){
+  document.getElementById("labFoot").textContent = chosen
+    ? "“" + chosen.title + "” is held for your film. Listening is open — creating films is Coming Soon. Tracks live with your film and aren't sold as downloads."
+    : "Listening is open. Creating films is Coming Soon — tracks live with your film and aren't sold as downloads.";
+}
+
+var modal = document.getElementById("modal"),
+    labModal = document.getElementById("labModal"),
+    choiceModal = document.getElementById("choiceModal"),
+    filmModal = document.getElementById("filmModal"), filmPlayer = document.getElementById("filmPlayer");
+function openDialog(eyebrow, title, html){
+  document.getElementById("modalEyebrow").textContent = eyebrow;
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = html;
+  modal.classList.add("open");
+  modal.querySelector("[data-close]").focus();
+}
+function closeAll(){
+  modal.classList.remove("open"); filmModal.classList.remove("open"); labModal.classList.remove("open"); choiceModal.classList.remove("open");
+  filmPlayer.pause();
+  if (filmStatus) filmStatus.textContent = "";
+  player.pause();
+}
+document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeAll); });
+[modal, filmModal, labModal, choiceModal].forEach(function(m){
+  m.addEventListener("click", function(e){ if (e.target === m) closeAll(); });
+});
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAll(); });
+
+var filmStatus = document.getElementById("filmStatus");
+function setFilmStatus(t){ if (filmStatus) filmStatus.textContent = t; }
+filmPlayer.addEventListener("waiting", function(){ setFilmStatus("Buffering — the film is loading ahead so it can play smoothly…"); });
+filmPlayer.addEventListener("playing", function(){ setFilmStatus(""); });
+filmPlayer.addEventListener("canplay", function(){ if (!filmPlayer.paused) setFilmStatus(""); });
+filmPlayer.addEventListener("error", function(){ setFilmStatus("The film could not load. Check your connection and tap play to try again."); }, true);
+
+function openFilm(title, desc, src){
+  player.pause();
+  document.getElementById("filmTitle").textContent = title;
+  document.getElementById("filmDesc").textContent = desc;
+  filmPlayer.preload = "auto";
+  filmPlayer.muted = false;
+  filmPlayer.defaultMuted = false;
+  try { filmPlayer.volume = 1; } catch(e){}
+  setFilmStatus("Loading the film…");
+  if (filmPlayer.getAttribute("src") !== src){
+    filmPlayer.setAttribute("src", src);
+    filmPlayer.load();
+  } else if (filmPlayer.ended) {
+    filmPlayer.currentTime = 0;
+  }
+  filmModal.classList.add("open");
+  var playAttempt = filmPlayer.play();
+  if (playAttempt && playAttempt.catch) playAttempt.catch(function(){
+    /* The viewer blocked the automatic start (some in-app browsers mute or
+       hold programmatic play). The native controls stay visible, and one
+       direct tap on the film itself always starts it with sound. */
+    setFilmStatus("Tap the play button on the film to start it — with sound.");
+  });
+  filmModal.querySelector("[data-close]").focus();
+}
+document.getElementById("watchClassicBtn").addEventListener("click", function(){
+  openFilm("Classic Reel of Life",
+    "Three families, one song — “The Last Horizon.” Still photographs carried by cinematic treatments: gentle zooms, pans, and unfurls that let each memory breathe.",
+    "reel-of-life-classic-90-second-film-v6-480p-2026-12-17.mp4");
+});
+document.getElementById("watchLivingBtn").addEventListener("click", function(){
+  openFilm("Living Memory",
+    "Three families, one song — “The Last Horizon.” The photographs begin as stills. Then the memories come alive.",
+    "reel-of-life-90-second-film-v9-480p-2026-12-17.mp4");
+});
+document.getElementById("soundLabBtn").addEventListener("click", openSoundLab);
+function openSoundLab(){
+  filmPlayer.pause();
+  labModal.classList.add("open");
+  var firstChip = labModal.querySelector("#chips .chip");
+  if (firstChip) firstChip.focus();
+}
+document.getElementById("createBtn").addEventListener("click", function(){
+  filmPlayer.pause();
+  choiceModal.classList.add("open");
+  document.getElementById("choiceDirector").focus();
+});
+document.getElementById("choiceDirector").addEventListener("click", function(){
+  choiceModal.classList.remove("open");
+  var song = chosen ? "<p><b>“" + chosen.title + "”</b> is held from the Sound Lab for your film.</p>" : "";
+  openDialog("Create My Film", "Creation opens soon",
+    "<p>When the doors open, this is where you'll upload your photos and choose your film:</p>" +
+    "<p><b>Classic Reel of Life</b> — cinematic treatments on your stills.<br>" +
+    "<b>Living Memory</b> — your photos brought to life, with a preview for your approval before we finish.</p>" +
+    song +
+    "<p>Sharing included, no subscription. This is a private preview — no ordering or uploads yet.</p>");
+});
+document.getElementById("choiceSong").addEventListener("click", function(){
+  choiceModal.classList.remove("open");
+  openSoundLab();
+});
+document.querySelectorAll("[data-dialog]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (btn.dataset.dialog === "saved"){
+      openDialog("Saved Films", "Keep your films close",
+        "<p>Your finished films will live here in your private library — ready to revisit on an anniversary, a hard day, or just because.</p>" +
+        "<p>Nothing is saved yet. Your first film will live here.</p>");
+    } else {
+      openDialog("Your Sharing", "Share on your terms",
+        "<p>You choose who can watch. Planned sharing controls include <b>creator-managed access</b> and the ability to <b>revoke it</b> at any time.</p>" +
+        "<p>Sharing is included with every film — no subscription, no per-view fees.</p>");
+    }
+  });
+});
+
+/* No background warm-up download: an earlier version fetched the whole film
+   as a blob on hover/touch and threw the bytes away, so on a phone the tap
+   that opened a film started a second, competing download of the same file
+   and playback starved. The films are now small, fast-start encodes that
+   stream progressively from the single request the player itself makes. */
+
+renderChips(); renderCatalog(); renderLabFoot();
+</script>
+</body>
+</html>
