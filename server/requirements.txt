@@ -1,0 +1,5 @@
+# Reel of Life — Create My Film server dependencies.
+# None. The server runs on the Python 3 standard library only
+# (http.server, urllib, hmac/hashlib) by design, so there is nothing
+# for the build to install. This file exists so the App Platform
+# Python buildpack detects the component.
