@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create My Film — Reel of Life</title>
+<style>
+  :root{--ink:#1d1a14;--gold:#b98a1c;--gold-soft:#f3e5bd;--line:#ddd3ba;--bg:#faf7ef;--card:#fffdf7;--muted:#6d6455}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--gold);margin:0 0 6px}
+  h1{font-size:1.9rem;margin:0 0 8px}
+  h2{font-size:1.3rem;margin:26px 0 10px}
+  p.lede{color:var(--muted);margin:0 0 10px;line-height:1.5}
+  .step{display:none}.step.on{display:block}
+  .doors{display:grid;gap:14px;margin-top:14px}
+  @media(min-width:620px){.doors{grid-template-columns:1fr 1fr}}
+  .door{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font:inherit}
+  .door:hover,.door.sel{border-color:var(--gold);box-shadow:0 2px 14px rgba(185,138,28,.18)}
+  .door .t{display:block;font-size:1.15rem;color:var(--gold);margin-bottom:8px}
+  .door .d{display:block;color:var(--muted);line-height:1.5;font-size:.95rem}
+  .songs{display:grid;gap:8px;margin-top:10px}
+  .song{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+  .song.sel{border-color:var(--gold);background:#fff8e2}
+  .song .meta{flex:1}.song .meta b{display:block}.song .meta span{color:var(--muted);font-size:.85rem}
+  .song audio{width:170px;height:32px}
+  .song button{font:inherit;border:1.5px solid var(--gold);background:#fff;color:var(--gold);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .song.sel button{background:var(--gold);color:#fff}
+  label.f{display:block;margin:14px 0 6px;font-weight:bold}
+  input[type=text],input[type=email]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  input[type=file]{width:100%;padding:12px;border:1.5px dashed var(--gold);border-radius:10px;background:#fffdf4;font:inherit}
+  .lanes{display:grid;gap:12px}@media(min-width:620px){.lanes{grid-template-columns:1fr 1fr}}
+  .lane{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit}
+  .lane.sel{border-color:var(--gold);box-shadow:0 2px 14px rgba(185,138,28,.18)}
+  .lane .t{font-size:1.1rem;color:var(--gold);display:block}.lane .p{font-size:1.3rem;display:block;margin:6px 0}
+  .nav{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .btn{font:inherit;border-radius:999px;padding:11px 22px;cursor:pointer;border:1.5px solid var(--gold)}
+  .btn.solid{background:var(--gold);color:#fff}.btn.ghost{background:#fff;color:var(--gold)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .err{display:none;background:#fdecec;border:1px solid #d66;color:#7a1f1f;border-radius:10px;padding:10px 14px;margin-top:14px}
+  .summary{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;line-height:1.7}
+  .summary b{color:var(--gold)}
+  .count{color:var(--muted);font-size:.92rem;margin-top:8px}
+  .progress{color:var(--muted);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Reel of Life · Create My Film</p>
+
+  <!-- STEP 1 · THE TWO DOORS (Ken's approved wording, verbatim) -->
+  <section class="step on" id="step-door">
+    <h1>How would you like your film made?</h1>
+    <div class="doors">
+      <button type="button" class="door" id="doorDirector">
+        <span class="t">Let the Director create it</span>
+        <span class="d">Upload your photos and our Director will arrange them, choose the song that fits them best, and bring them to life.</span>
+      </button>
+      <button type="button" class="door" id="doorSong">
+        <span class="t">I'll choose the song</span>
+        <span class="d">Browse the Sound Lab, hear the songs, and pick the one that feels right for your photos. The Director handles everything else.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 2 · SOUND LAB (Door 2 only) -->
+  <section class="step" id="step-song">
+    <p class="progress">Step 2 of 3 · Your song</p>
+    <h2>The Sound Lab</h2>
+    <p class="lede">Press play to hear a song. Pick the one that feels right — your pick is saved on your order.</p>
+    <div class="songs" id="songList"></div>
+    <div class="nav">
+      <button class="btn ghost" id="songBack" type="button">Back</button>
+      <button class="btn solid" id="songNext" type="button" disabled>Continue with this song</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 · PHOTOS + DETAILS + LANE -->
+  <section class="step" id="step-details">
+    <p class="progress">Final step · Your photos &amp; details</p>
+    <h2>Your photos</h2>
+    <p class="lede">Add the photos for your film — as many as you like, straight from your phone or computer. Most families send 20–30.</p>
+    <input type="file" id="photos" accept="image/*,.heic,.heif" multiple>
+    <p class="count" id="photoCount">No photos chosen yet.</p>
+
+    <label class="f" for="cname">Your name</label>
+    <input type="text" id="cname" autocomplete="name" placeholder="Your name">
+    <label class="f" for="cemail">Email for delivery</label>
+    <input type="email" id="cemail" autocomplete="email" placeholder="you@example.com">
+
+    <h2>Choose your film</h2>
+    <div class="lanes">
+      <button type="button" class="lane" data-lane="classic">
+        <span class="t">Classic</span><span class="p">$14.99</span>
+        <span>A beautiful music filled film made from your still photos.</span>
+      </button>
+      <button type="button" class="lane" data-lane="living-memory">
+        <span class="t">Living Memory</span><span class="p">$29.99</span>
+        <span>Your photos begin as stills then they come alive.</span>
+      </button>
+    </div>
+    <label class="f" for="ccode">Thank-you code (if you have one)</label>
+    <input type="text" id="ccode" autocomplete="off" placeholder="e.g. 7K2Q">
+    <p class="count">Coming from your film page's "Use my $5" button? Your code is already filled in. A $5 thank-you coupon tied to your email above will be applied to this order.</p>
+
+    <p class="count">No payment is taken on this page. Your order is received first; payment comes as the next step, and we'll email you at the address above.</p>
+
+    <div class="err" id="err"></div>
+    <div class="nav">
+      <button class="btn ghost" id="detailsBack" type="button">Back</button>
+      <button class="btn solid" id="submitBtn" type="button">Place my order</button>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION -->
+  <section class="step" id="step-done">
+    <p class="progress">Order received</p>
+    <h1>Thank you — your order is in.</h1>
+    <div class="summary" id="summary"></div>
+    <p class="lede" style="margin-top:14px">What happens next: we'll email your order confirmation and the secure payment step to the address you gave us. Once that's complete, the Director will make your film from your photos, and we'll email your film to you when it's ready.</p>
+  </section>
+</div>
+
+<script>
+var door = null, pickedSong = null, lane = null, SONGS = [];
+var couponParam = new URLSearchParams(window.location.search).get('coupon');
+if(couponParam){ document.getElementById('ccode').value = couponParam; }
+function show(id){document.querySelectorAll('.step').forEach(function(s){s.classList.remove('on')});document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+
+fetch('/api/songs').then(function(r){return r.json();}).then(function(d){
+  SONGS = d.songs;
+  var list = document.getElementById('songList');
+  SONGS.forEach(function(s){
+    var row = document.createElement('div'); row.className='song'; row.dataset.file=s.file;
+    row.innerHTML = '<div class="meta"><b></b><span></span></div>';
+    row.querySelector('b').textContent = s.title;
+    row.querySelector('span').textContent = fmt(s.duration_seconds);
+    var au = document.createElement('audio'); au.controls = true; au.preload='none'; au.src='/audio/'+encodeURIComponent(s.file);
+    var btn = document.createElement('button'); btn.type='button'; btn.textContent='Pick this song';
+    btn.addEventListener('click', function(){
+      pickedSong = s;
+      document.querySelectorAll('.song').forEach(function(x){x.classList.remove('sel')});
+      row.classList.add('sel'); btn.textContent='Picked ✓';
+      document.querySelectorAll('.song button').forEach(function(b){if(b!==btn)b.textContent='Pick this song';});
+      document.getElementById('songNext').disabled = false;
+    });
+    row.appendChild(au); row.appendChild(btn); list.appendChild(row);
+  });
+});
+
+document.getElementById('doorDirector').addEventListener('click', function(){ door='director'; pickedSong=null; show('step-details'); });
+document.getElementById('doorSong').addEventListener('click', function(){ door='song'; show('step-song'); });
+document.getElementById('songBack').addEventListener('click', function(){ show('step-door'); });
+document.getElementById('songNext').addEventListener('click', function(){ if(pickedSong) show('step-details'); });
+document.getElementById('detailsBack').addEventListener('click', function(){ show(door==='song' ? 'step-song' : 'step-door'); });
+document.getElementById('photos').addEventListener('change', function(e){
+  var n = e.target.files.length;
+  document.getElementById('photoCount').textContent = n ? (n + (n===1?' photo':' photos') + ' chosen — they\'ll be uploaded exactly as they are.') : 'No photos chosen yet.';
+});
+document.querySelectorAll('.lane').forEach(function(el){
+  el.addEventListener('click', function(){
+    lane = el.dataset.lane;
+    document.querySelectorAll('.lane').forEach(function(x){x.classList.remove('sel')});
+    el.classList.add('sel');
+  });
+});
+
+document.getElementById('submitBtn').addEventListener('click', function(){
+  var err = document.getElementById('err'); err.style.display='none';
+  var files = document.getElementById('photos').files;
+  var name = document.getElementById('cname').value.trim();
+  var email = document.getElementById('cemail').value.trim();
+  function fail(msg){ err.textContent = msg; err.style.display='block'; }
+  if(!door) return fail('Please choose how you\'d like your film made.');
+  if(door==='song' && !pickedSong) return fail('Please pick a song from the Sound Lab first.');
+  if(!files.length) return fail('Please add at least one photo.');
+  if(!name) return fail('Please tell us your name.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please enter a valid email for delivery.');
+  if(!lane) return fail('Please choose Classic or Living Memory.');
+
+  var fd = new FormData();
+  fd.append('door', door);
+  if(door==='song') fd.append('song_file', pickedSong.file);
+  fd.append('lane', lane);
+  fd.append('customer_name', name);
+  fd.append('customer_email', email);
+  var ccode = document.getElementById('ccode').value.trim();
+  if(ccode) fd.append('coupon_code', ccode);
+  for(var i=0;i<files.length;i++) fd.append('photos', files[i]);
+
+  var btn = this; btn.disabled = true; btn.textContent = 'Sending your order…';
+  fetch('/api/orders', {method:'POST', body: fd}).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+  .then(function(res){
+    if(!res.ok){ btn.disabled=false; btn.textContent='Place my order'; return fail('Something went wrong: ' + ((res.j.details||[res.j.error||'unknown error']).join('; '))); }
+    var s = res.j.summary;
+    document.getElementById('summary').innerHTML =
+      '<b>Order number:</b> ' + res.j.order_id + '<br>' +
+      '<b>How it\'s made:</b> ' + s.door + '<br>' +
+      '<b>Song:</b> ' + s.song + '<br>' +
+      '<b>Film:</b> ' + s.lane + '<br>' +
+      '<b>Photos received:</b> ' + s.photos + '<br>' +
+      (s.coupon_applied ? '<b>Thank-you coupon:</b> $5 applied — ' + s.amount_due + '<br>' : '') +
+      '<b>Delivery email:</b> ' + s.email;
+    show('step-done');
+  }).catch(function(){ btn.disabled=false; btn.textContent='Place my order'; fail('Could not reach the order desk. Please try again.'); });
+});
+</script>
+</body>
+</html>
