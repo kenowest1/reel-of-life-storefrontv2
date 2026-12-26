@@ -72,7 +72,7 @@ def send_order_confirmation(record):
 
     Returns a result dict; never raises.
     """
-    api_key = os.environ.get("RESEND_API_KEY")
+    api_key = (os.environ.get("RESEND_API_KEY") or "").strip()
     if not api_key:
         return {
             "sent": False,
@@ -111,6 +111,7 @@ def send_order_confirmation(record):
             detail = e.read().decode("utf-8", "replace")[:300]
         except Exception:
             detail = ""
+        print(f"resend: send failed HTTP {e.code}: {detail}", flush=True)
         return {
             "sent": False,
             "status": f"send_failed_http_{e.code}",
@@ -184,7 +185,7 @@ def _send(to_email, subject, text):
     """Shared Resend send used by the step-4 messages. Same contract as
     send_order_confirmation: never raises; without RESEND_API_KEY it is
     a clean, honestly-logged no-op."""
-    api_key = os.environ.get("RESEND_API_KEY")
+    api_key = (os.environ.get("RESEND_API_KEY") or "").strip()
     if not api_key:
         return {
             "sent": False,
@@ -222,6 +223,7 @@ def _send(to_email, subject, text):
             detail = e.read().decode("utf-8", "replace")[:300]
         except Exception:
             detail = ""
+        print(f"resend: send failed HTTP {e.code}: {detail}", flush=True)
         return {
             "sent": False,
             "status": f"send_failed_http_{e.code}",
