@@ -240,7 +240,7 @@ class StripeTestProvider:
 # Selection — config only, live keys refused
 # --------------------------------------------------------------------------
 def get_provider(store):
-    key = os.environ.get("STRIPE_SECRET_KEY")
+    key = (os.environ.get("STRIPE_SECRET_KEY") or "").strip()
     if not key:
         return StubPaymentsProvider(store)
     if key.startswith("sk_live_") or key.startswith("rk_live_") or key.startswith("pk_live_"):
@@ -251,4 +251,5 @@ def get_provider(store):
         raise RuntimeError(
             "Refusing to start: STRIPE_SECRET_KEY is set but is not a "
             "recognizable Stripe TEST key (sk_test_... / rk_test_...).")
-    return StripeTestProvider(key, os.environ.get("STRIPE_WEBHOOK_SECRET"))
+    return StripeTestProvider(
+        key, (os.environ.get("STRIPE_WEBHOOK_SECRET") or "").strip())

@@ -1066,6 +1066,8 @@ class Handler(BaseHTTPRequestHandler):
                     success_url=f"{self._base()}{film_url}?paid=1",
                     cancel_url=f"{self._base()}{film_url}")
             except payments.PaymentError as e:
+                print(f"pay: checkout creation failed for "
+                      f"{record['order_id']}: {e}", flush=True)
                 return self._send_json({"error": str(e)}, 502)
             record["payment"]["checkout_session_id"] = session["id"]
             record["payment"]["provider"] = PROVIDER.name
