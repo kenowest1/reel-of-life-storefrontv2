@@ -53,12 +53,10 @@ Film: {lane['name']} — ${lane['price_usd']:.2f}
 Photos received: {record['photo_count']}
 Delivery email: {record['customer']['email']}
 
-No payment has been taken yet. Payment is the next step: we'll email you a
-secure payment link for the amount above, and no charge happens until you
-complete it.
-
-Once payment is complete, the Director will make your film from your
-photos, and we'll email your film to you when it's ready.
+No payment has been taken — and none is due yet. The Director will make
+your film from your photos first. When it's ready, we'll email you a
+private link to watch it. You only pay if you love it and want to keep
+it: payment comes after you've seen your film, never before.
 
 If anything above looks wrong, just reply to this email.
 
