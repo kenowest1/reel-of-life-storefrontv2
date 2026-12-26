@@ -94,6 +94,7 @@ def send_order_confirmation(record):
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "ReelOfLife/1.0",
         },
     )
     try:
@@ -206,6 +207,7 @@ def _send(to_email, subject, text):
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "ReelOfLife/1.0",
         },
     )
     try:
