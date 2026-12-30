@@ -766,10 +766,13 @@ class Handler(BaseHTTPRequestHandler):
             errors.append("lane must be 'classic' or 'living-memory'")
         name = (fields.get("customer_name") or "").strip()
         email = (fields.get("customer_email") or "").strip()
+      sms_optin = (fields.get("sms_optin") or "").strip().lower() in {"true", "1", "on", "yes"}
+customer_phone = (fields.get("customer_phone") or "").strip()
         if not name:
             errors.append("customer_name is required")
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
             errors.append("a valid customer_email is required")
+        
 
         song_pick = None
         song_source = "DIRECTOR"
@@ -835,7 +838,7 @@ class Handler(BaseHTTPRequestHandler):
             "song_source": song_source,
             "song_pick": song_pick,
             "lane": lane,
-            "customer": {"name": name, "email": email},
+            "customer": {"name": name, "email": email, "sms_optin": sms_optin, "customer_phone": customer_phone},
             "photo_count": len(photo_records),
             "photos": photo_records,
             "photos_dir": f"orders/{order_id}/photos",
