@@ -29,6 +29,11 @@
   .song.sel button{background:var(--gold);color:#fff}
   label.f{display:block;margin:14px 0 6px;font-weight:bold}
   input[type=text],input[type=email]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  .optin{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+  .optin-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.5;font-weight:normal}
+  .optin-check input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--gold)}
+  .optin a{color:var(--gold)}
+  input[type=tel]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
   input[type=file]{width:100%;padding:12px;border:1.5px dashed var(--gold);border-radius:10px;background:#fffdf4;font:inherit}
   .lanes{display:grid;gap:12px}@media(min-width:620px){.lanes{grid-template-columns:1fr 1fr}}
   .lane{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit}
@@ -88,6 +93,16 @@
     <input type="text" id="cname" autocomplete="name" placeholder="Your name">
     <label class="f" for="cemail">Email for delivery</label>
     <input type="email" id="cemail" autocomplete="email" placeholder="you@example.com">
+    <div class="optin">
+      <label class="optin-check" for="sms-optin">
+        <input type="checkbox" id="sms-optin">
+        <span>Text me about my film — one text when my order is received and one when it's ready. Msg &amp; data rates may apply. Reply STOP to end. See <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms</a>.</span>
+      </label>
+      <div id="phone-wrap" hidden>
+        <label class="f" for="cphone">Mobile number for text alerts</label>
+        <input type="tel" id="cphone" autocomplete="tel" placeholder="(555) 555-0123">
+      </div>
+    </div>
 
     <h2>Choose your film</h2>
     <div class="lanes">
@@ -159,6 +174,9 @@ document.getElementById('photos').addEventListener('change', function(e){
   var n = e.target.files.length;
   document.getElementById('photoCount').textContent = n ? (n + (n===1?' photo':' photos') + ' chosen — they\'ll be uploaded exactly as they are.') : 'No photos chosen yet.';
 });
+document.getElementById('sms-optin').addEventListener('change', function(){
+  document.getElementById('phone-wrap').hidden = !this.checked;
+});
 document.querySelectorAll('.lane').forEach(function(el){
   el.addEventListener('click', function(){
     lane = el.dataset.lane;
@@ -178,6 +196,9 @@ document.getElementById('submitBtn').addEventListener('click', function(){
   if(!files.length) return fail('Please add at least one photo.');
   if(!name) return fail('Please tell us your name.');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail('Please enter a valid email for delivery.');
+  var smsOptin = document.getElementById('sms-optin').checked;
+  var phone = document.getElementById('cphone').value.trim();
+  if(smsOptin && !phone) return fail('Please enter your mobile number for text alerts, or uncheck the text-alert box.');
   if(!lane) return fail('Please choose Classic or Living Memory.');
 
   var fd = new FormData();
@@ -186,6 +207,7 @@ document.getElementById('submitBtn').addEventListener('click', function(){
   fd.append('lane', lane);
   fd.append('customer_name', name);
   fd.append('customer_email', email);
+  if(smsOptin){ fd.append('sms_optin', 'true'); fd.append('customer_phone', phone); }
   var ccode = document.getElementById('ccode').value.trim();
   if(ccode) fd.append('coupon_code', ccode);
   for(var i=0;i<files.length;i++) fd.append('photos', files[i]);
