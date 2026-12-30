@@ -609,6 +609,10 @@ class Handler(BaseHTTPRequestHandler):
         path = self._route_path()
         if path in ("/", "/index.html"):
             return self._send_file(os.path.join(PUBLIC, "index.html"), "text/html; charset=utf-8")
+        if path == "/privacy.html":
+            return self._send_file(os.path.join(PUBLIC, "privacy.html"), "text/html; charset=utf-8")
+        if path == "/terms.html":
+            return self._send_file(os.path.join(PUBLIC, "terms.html"), "text/html; charset=utf-8")
         if path == "/health":
             return self._send_json({"ok": True, "service": "create-my-film",
                                     "storage_backend": STORE.name,
