@@ -766,8 +766,8 @@ class Handler(BaseHTTPRequestHandler):
             errors.append("lane must be 'classic' or 'living-memory'")
         name = (fields.get("customer_name") or "").strip()
         email = (fields.get("customer_email") or "").strip()
-      sms_optin = (fields.get("sms_optin") or "").strip().lower() in {"true", "1", "on", "yes"}
-customer_phone = (fields.get("customer_phone") or "").strip()
+         sms_optin = (fields.get("sms_optin") or "").strip().lower() in {"true", "1", "on", "yes"}
+        customer_phone = (fields.get("customer_phone") or "").strip()
         if not name:
             errors.append("customer_name is required")
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
